@@ -1,0 +1,84 @@
+{
+  "agent_name": "Content Coordinator",
+  "agent_id": "69996d3e82d9195c9e524bf6",
+  "description": "Coordinates trend research and script writing sub-agents; aggregates research insights with drafted scripts into a cohesive content package for review.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "research_summary": {
+      "trending_topics": [
+        {
+          "topic": "string",
+          "relevance_score": "string",
+          "description": "string"
+        }
+      ],
+      "keywords": [
+        {
+          "keyword": "string",
+          "search_volume": "string",
+          "competition": "string"
+        }
+      ],
+      "hashtags": ["string"],
+      "competitor_notes": [
+        {
+          "competitor": "string",
+          "insight": "string"
+        }
+      ],
+      "engagement_tips": ["string"]
+    },
+    "draft_scripts": [
+      {
+        "title": "string",
+        "body": "string",
+        "character_count": "number",
+        "hashtags": ["string"],
+        "platform": "string",
+        "tone": "string"
+      }
+    ],
+    "brand_voice_notes": "string",
+    "campaign_summary": "string"
+  },
+  "example_response": {
+    "research_summary": {
+      "trending_topics": [
+        {
+          "topic": "AI in Marketing",
+          "relevance_score": "9.2",
+          "description": "Growing trend of using AI tools for content personalization"
+        }
+      ],
+      "keywords": [
+        {
+          "keyword": "AI content creation",
+          "search_volume": "12,000/mo",
+          "competition": "medium"
+        }
+      ],
+      "hashtags": ["#AIMarketing", "#ContentStrategy"],
+      "competitor_notes": [
+        {
+          "competitor": "HubSpot",
+          "insight": "Increased AI-focused content by 40% in Q1"
+        }
+      ],
+      "engagement_tips": ["Post during peak hours (9-11 AM EST) for maximum reach"]
+    },
+    "draft_scripts": [
+      {
+        "title": "AI Revolution Hook",
+        "body": "AI is changing how we create content. Here's what smart marketers are doing differently. #AIMarketing #ContentStrategy",
+        "character_count": 121,
+        "hashtags": ["#AIMarketing", "#ContentStrategy"],
+        "platform": "Twitter",
+        "tone": "informative"
+      }
+    ],
+    "brand_voice_notes": "Maintained professional yet approachable tone per brand guidelines",
+    "campaign_summary": "Research identified AI marketing as the top trend with medium competition. Generated 3 Twitter scripts incorporating discovered keywords and hashtags."
+  }
+}

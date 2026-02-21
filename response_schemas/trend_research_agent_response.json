@@ -1,0 +1,56 @@
+{
+  "agent_name": "Trend Research Agent",
+  "agent_id": "69996d2b771423cce61cd153",
+  "description": "Searches the web for trending topics, hashtags, SEO keywords, and competitor activity relevant to the user's content brief.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "trending_topics": [
+      {
+        "topic": "string",
+        "relevance_score": "string",
+        "description": "string"
+      }
+    ],
+    "keywords": [
+      {
+        "keyword": "string",
+        "search_volume": "string",
+        "competition": "string"
+      }
+    ],
+    "hashtags": ["string"],
+    "competitor_notes": [
+      {
+        "competitor": "string",
+        "insight": "string"
+      }
+    ],
+    "engagement_tips": ["string"]
+  },
+  "example_response": {
+    "trending_topics": [
+      {
+        "topic": "AI in Marketing",
+        "relevance_score": "9.2",
+        "description": "Growing trend of using AI tools for content personalization"
+      }
+    ],
+    "keywords": [
+      {
+        "keyword": "AI content creation",
+        "search_volume": "12,000/mo",
+        "competition": "medium"
+      }
+    ],
+    "hashtags": ["#AIMarketing", "#ContentStrategy"],
+    "competitor_notes": [
+      {
+        "competitor": "HubSpot",
+        "insight": "Increased AI-focused content by 40% in Q1"
+      }
+    ],
+    "engagement_tips": ["Post during peak hours (9-11 AM EST) for maximum reach"]
+  }
+}

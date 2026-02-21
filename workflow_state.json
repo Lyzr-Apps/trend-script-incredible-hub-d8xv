@@ -1,0 +1,86 @@
+{
+  "app_name": "ContentFlow - AI Content Team",
+  "pattern": "hybrid_manager_subagent_plus_independent",
+  "agents": {
+    "trend_research_agent": {
+      "agent_id": "69996d2b771423cce61cd153",
+      "name": "Trend Research Agent",
+      "type": "sub-agent",
+      "role": "Trend and SEO Research Specialist",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent_manager": "69996d3e82d9195c9e524bf6",
+      "tools": [],
+      "trigger": "Auto (via Manager)"
+    },
+    "script_writer_agent": {
+      "agent_id": "69996d2b2361782dde9da41a",
+      "name": "Script Writer Agent",
+      "type": "sub-agent",
+      "role": "Social Media Script Writer",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "parent_manager": "69996d3e82d9195c9e524bf6",
+      "tools": [],
+      "trigger": "Auto (via Manager)"
+    },
+    "content_coordinator": {
+      "agent_id": "69996d3e82d9195c9e524bf6",
+      "name": "Content Coordinator",
+      "type": "manager",
+      "role": "Content Pipeline Coordinator and Manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69996d2b771423cce61cd153",
+        "69996d2b2361782dde9da41a"
+      ],
+      "tools": [],
+      "trigger": "Generate Content on Content Studio screen"
+    },
+    "post_scheduler_agent": {
+      "agent_id": "69996d57cf2aa167c054753b",
+      "name": "Post Scheduler Agent",
+      "type": "independent",
+      "role": "Social Media Publishing Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "twitter",
+          "tool_source": "composio",
+          "action_names": [
+            "TWITTER_CREATION_OF_A_POST",
+            "TWITTER_USER_LOOKUP_ME"
+          ]
+        }
+      ],
+      "trigger": "Schedule & Post on Review screen"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Content Brief"},
+      {"id": "content_coordinator", "type": "Agent", "label": "Content Coordinator (Manager)"},
+      {"id": "trend_research", "type": "Agent", "label": "Trend Research Agent"},
+      {"id": "script_writer", "type": "Agent", "label": "Script Writer Agent"},
+      {"id": "post_scheduler", "type": "Agent", "label": "Post Scheduler Agent"},
+      {"id": "output_node", "type": "Output", "label": "Content Output"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "content_coordinator"},
+      {"source": "content_coordinator", "target": "trend_research"},
+      {"source": "content_coordinator", "target": "script_writer"},
+      {"source": "content_coordinator", "target": "post_scheduler"},
+      {"source": "post_scheduler", "target": "output_node"}
+    ]
+  }
+}

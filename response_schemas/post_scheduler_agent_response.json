@@ -1,0 +1,32 @@
+{
+  "agent_name": "Post Scheduler Agent",
+  "agent_id": "69996d57cf2aa167c054753b",
+  "description": "Publishes approved scripts to Twitter; handles post creation after user reviews and approves the generated content.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "posted_tweets": [
+      {
+        "script_title": "string",
+        "tweet_text": "string",
+        "status": "string",
+        "tweet_url": "string",
+        "posted_at": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "posted_tweets": [
+      {
+        "script_title": "AI Revolution Hook",
+        "tweet_text": "AI is changing how we create content. Here's what smart marketers are doing differently. #AIMarketing #ContentStrategy",
+        "status": "posted",
+        "tweet_url": "https://twitter.com/user/status/1234567890",
+        "posted_at": "2026-02-21T14:30:00Z"
+      }
+    ],
+    "summary": "Successfully posted 1 of 1 approved tweets to @user's Twitter account."
+  }
+}

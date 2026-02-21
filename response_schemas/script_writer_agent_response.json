@@ -1,0 +1,34 @@
+{
+  "agent_name": "Script Writer Agent",
+  "agent_id": "69996d2b2361782dde9da41a",
+  "description": "Generates social media scripts and captions using research findings, adhering to the user's brand voice guidelines and platform best practices.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scripts": [
+      {
+        "title": "string",
+        "body": "string",
+        "character_count": "number",
+        "hashtags": ["string"],
+        "platform": "string",
+        "tone": "string"
+      }
+    ],
+    "brand_voice_notes": "string"
+  },
+  "example_response": {
+    "scripts": [
+      {
+        "title": "AI Revolution Hook",
+        "body": "AI is changing how we create content. Here's what smart marketers are doing differently in 2026. Thread below. #AIMarketing #ContentStrategy",
+        "character_count": 142,
+        "hashtags": ["#AIMarketing", "#ContentStrategy"],
+        "platform": "Twitter",
+        "tone": "informative"
+      }
+    ],
+    "brand_voice_notes": "Maintained professional yet approachable tone per brand guidelines"
+  }
+}
